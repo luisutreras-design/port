@@ -1,0 +1,400 @@
+/* --------------------
+    1. Variables y Reset - NUEVOS COLORES
+   -------------------- */
+:root {
+    --color-principal: #FF6F00; /* Naranja vibrante para acentos */
+    --color-secundario: #E65100; /* Naranja oscuro para botones/hover */
+    --color-fondo: #1A1A1A; /* Negro muy oscuro para el fondo principal */
+    --color-fondo-claro: #2C2C2C; /* Gris oscuro para secciones alternas */
+    --color-texto: #F0F0F0; /* Blanco roto para el texto principal */
+    --color-texto-claro: #B0B0B0; /* Gris claro para texto secundario */
+    --color-blanco: #ffffff; /* Blanco puro para detalles */
+    --sombra-card: 0 4px 8px rgba(0, 0, 0, 0.4); /* Sombra más pronunciada para fondo oscuro */
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    line-height: 1.6;
+    color: var(--color-texto);
+    background-color: var(--color-fondo); /* Fondo principal oscuro */
+}
+
+a {
+    text-decoration: none;
+    color: var(--color-principal); /* Enlaces en naranja */
+}
+
+/* --------------------
+    2. Componentes Comunes
+   -------------------- */
+section {
+    padding: 60px 5%;
+    min-height: 80vh;
+}
+
+h2 {
+    text-align: center;
+    margin-bottom: 40px;
+    font-size: 2.5em;
+    color: var(--color-principal); /* Títulos de sección en naranja */
+}
+
+.btn {
+    display: inline-block;
+    background-color: var(--color-principal); /* Botones en naranja */
+    color: var(--color-blanco);
+    padding: 10px 20px;
+    border-radius: 5px;
+    transition: background-color 0.3s ease;
+    border: none;
+    cursor: pointer;
+}
+
+.btn:hover {
+    background-color: var(--color-secundario); /* Naranja oscuro al pasar el ratón */
+}
+
+/* --------------------
+    3. Header/Navbar
+   -------------------- */
+.header {
+    background-color: var(--color-fondo-claro); /* Fondo oscuro para la cabecera */
+    padding: 15px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: var(--sombra-card);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.logo {
+    font-size: 1.5em;
+    font-weight: bold;
+    color: var(--color-texto); /* Logo en blanco roto */
+}
+
+.navbar a {
+    margin-left: 25px;
+    font-weight: 500;
+    color: var(--color-texto-claro); /* Enlaces de navegación en gris claro */
+}
+
+.navbar a:hover {
+    color: var(--color-principal); /* Naranja al pasar el ratón */
+}
+
+/* --------------------
+    4. Inicio (Hero)
+   -------------------- */
+.inicio {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    background: var(--color-fondo); /* Fondo oscuro */
+    min-height: 100vh;
+}
+
+.perfil {
+    max-width: 800px;
+}
+
+.foto-perfil {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-bottom: 20px;
+    border: 5px solid var(--color-principal); /* Borde de la foto en naranja */
+}
+
+.inicio h1 {
+    font-size: 3em;
+    margin-bottom: 10px;
+    color: var(--color-blanco); /* Título principal en blanco */
+}
+
+.inicio h2 {
+    font-size: 1.5em;
+    color: var(--color-principal); /* Subtítulo en naranja */
+    margin-bottom: 20px;
+}
+
+.inicio p {
+    color: var(--color-texto-claro); /* Texto de párrafo en gris claro */
+}
+
+/* --------------------
+    5. Sobre Mí
+   -------------------- */
+.sobre-mi {
+    background-color: var(--color-fondo-claro); /* Sección alterna con fondo gris oscuro */
+}
+
+.contenedor-info {
+    display: flex;
+    gap: 30px;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.columna {
+    flex: 1;
+    background-color: var(--color-fondo); /* Fondo de las tarjetas en negro oscuro */
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: var(--sombra-card);
+}
+
+.columna h3 {
+    color: var(--color-principal); /* Títulos de columna en naranja */
+    margin-bottom: 15px;
+}
+
+.columna ul {
+    list-style: none;
+}
+
+.columna li {
+    padding: 8px 0;
+    border-bottom: 1px dashed rgba(255, 255, 255, 0.1); /* Líneas divisorias más sutiles */
+    color: var(--color-texto-claro); /* Texto de lista en gris claro */
+}
+
+.columna li strong {
+    color: var(--color-texto); /* Texto fuerte en blanco roto */
+}
+
+
+/* --------------------
+    6. Proyectos
+   -------------------- */
+.proyectos {
+    background-color: var(--color-fondo); /* Fondo oscuro */
+}
+
+.galeria-proyectos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.card-proyecto {
+    background-color: var(--color-fondo-claro); /* Fondo de tarjeta de proyecto en gris oscuro */
+    border-radius: 8px;
+    box-shadow: var(--sombra-card);
+    overflow: hidden;
+    transition: transform 0.3s ease;
+}
+
+.card-proyecto:hover {
+    transform: translateY(-5px);
+}
+
+.card-proyecto img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+.card-proyecto h4 {
+    color: var(--color-principal); /* Título de proyecto en naranja */
+    padding: 15px 15px 5px;
+}
+
+.card-proyecto p {
+    padding: 0 15px 15px;
+    font-size: 0.9em;
+    color: var(--color-texto-claro); /* Descripción en gris claro */
+}
+
+.card-acciones {
+    padding: 0 15px 15px;
+    display: flex;
+    gap: 10px;
+}
+
+.btn-secundario {
+    background-color: #444; /* Botón secundario en gris oscuro */
+    color: var(--color-blanco);
+    padding: 8px 12px;
+    border-radius: 4px;
+    font-size: 0.85em;
+    transition: background-color 0.3s ease;
+}
+
+.btn-secundario:hover {
+    background-color: #666; /* Gris más claro al pasar el ratón */
+}
+
+/* --------------------
+    7. Contacto
+   -------------------- */
+.contacto {
+    background-color: var(--color-fondo-claro); /* Sección de contacto con fondo gris oscuro */
+}
+
+.contenedor-contacto {
+    display: flex;
+    gap: 40px;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.info-contacto, .formulario-contacto {
+    flex: 1;
+    background-color: var(--color-fondo); /* Fondo de las tarjetas en negro oscuro */
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: var(--sombra-card);
+}
+
+.info-contacto h3, .formulario-contacto h3 {
+    color: var(--color-principal); /* Títulos de contacto en naranja */
+    margin-bottom: 20px;
+}
+
+.info-contacto p {
+    margin-bottom: 10px;
+    color: var(--color-texto-claro); /* Texto de información en gris claro */
+}
+
+.info-contacto i {
+    margin-right: 10px;
+    color: var(--color-principal); /* Iconos en naranja */
+}
+
+.social-links {
+    margin-top: 20px;
+}
+
+.social-links a {
+    font-size: 1.5em;
+    margin-right: 15px;
+    color: var(--color-texto-claro); /* Iconos sociales en gris claro */
+}
+
+.social-links a:hover {
+    color: var(--color-principal); /* Naranja al pasar el ratón */
+}
+
+/* Formulario */
+.campo {
+    margin-bottom: 15px;
+}
+
+.campo label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+    color: var(--color-texto); /* Etiquetas del formulario en blanco roto */
+}
+
+.campo input[type="text"],
+.campo input[type="email"],
+.campo textarea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #444; /* Borde de los campos en gris oscuro */
+    border-radius: 4px;
+    background-color: #333; /* Fondo de los campos en gris más oscuro */
+    color: var(--color-texto); /* Texto de los campos en blanco roto */
+}
+
+.campo textarea {
+    resize: vertical;
+}
+
+/* --------------------
+    8. Footer
+   -------------------- */
+.footer {
+    background-color: var(--color-fondo); /* Fondo del footer en negro oscuro */
+    color: var(--color-texto-claro); /* Texto del footer en gris claro */
+    text-align: center;
+    padding: 20px 5%;
+    font-size: 0.9em;
+    border-top: 1px solid rgba(255, 255, 255, 0.1); /* Borde superior sutil */
+}
+
+/* --------------------
+    9. Media Queries (Responsividad)
+   -------------------- */
+@media (max-width: 768px) {
+    /* General */
+    section {
+        padding: 40px 5%;
+    }
+    
+    h2 {
+        font-size: 2em;
+    }
+
+    /* Navbar */
+    .header {
+        flex-direction: column;
+        text-align: center;
+        position: static;
+    }
+    .navbar {
+        margin-top: 10px;
+    }
+    .navbar a {
+        margin: 0 10px;
+    }
+
+    /* Inicio (Hero) */
+    .inicio h1 {
+        font-size: 2.5em;
+    }
+
+    /* Sobre Mí */
+    .contenedor-info {
+        flex-direction: column;
+    }
+
+    /* Contacto */
+    .contenedor-contacto {
+        flex-direction: column;
+    }
+
+    .info-contacto, .formulario-contacto {
+        padding: 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    /* Navbar */
+    .navbar a {
+        display: block;
+        margin: 5px 0;
+    }
+}
+
+
+/* Modificación en el archivo styles.css, dentro de la sección 4. Inicio (Hero) */
+
+.foto-perfil {
+    width: 200px; /* Tamaño aumentado: 200px */
+    height: 200px; /* Tamaño aumentado: 200px */
+    border-radius: 50%;
+    object-fit: cover;
+    margin-bottom: 20px;
+    border: 5px solid var(--color-principal); /* Borde de la foto en naranja */
+}
+.perritoescobavaindosinescoba{
+
+max-width: 400px;
+max-height: 600px;
+}
+/* Nota: Los 200px son solo un ejemplo. Puedes ajustarlo a 180px, 250px o el valor que prefieras. */
